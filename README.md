@@ -141,6 +141,110 @@ Raw datasets and trained model weights should not be committed to GitHub.
 - Git and GitHub
 - Google Colab or Kaggle for GPU training
 
+## Getting started
+
+### Prerequisites
+
+Install the following before starting:
+
+- [Git](https://git-scm.com/downloads)
+- [Python 3.10 or newer](https://www.python.org/downloads/)
+- [Jupyter Notebook](https://jupyter.org/install) or Jupyter support in VS Code
+- A GitHub account
+
+You will also need an account for any dataset or API that requires one, such as Xeno-canto or Kaggle.
+
+### Fork and clone the repository
+
+1. Open the Bird-Lens repository on GitHub.
+2. Click **Fork** in the top-right corner.
+3. Choose your GitHub account and create the fork.
+4. Open **your fork** and click **Code**.
+5. Copy the HTTPS repository URL.
+6. Open a terminal and run:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/Bird-Lens.git
+cd Bird-Lens
+```
+
+7. Install the Python packages you need as the project progresses:
+
+```bash
+python -m pip install jupyter pandas numpy torch torchvision matplotlib
+```
+
+For Colab or Kaggle, install packages in the notebook instead when a package is not already available.
+
+### Keep your fork up to date
+
+Add the original repository as the `upstream` remote:
+
+```bash
+git remote add upstream https://github.com/J-K-O-Dev/Bird-Lens.git
+```
+
+Before starting new work, update your local repository:
+
+```bash
+git checkout main
+git fetch upstream
+git merge upstream/main
+git push origin main
+```
+
+### Create and work on a branch
+
+Do not make direct changes to `main`. Create a separate branch for each task:
+
+```bash
+git checkout -b week1-python-exercises
+```
+
+Open the project in Jupyter or VS Code and complete your work. Download raw datasets locally; do not push images, audio files, or model weights to GitHub.
+
+Check the files you changed:
+
+```bash
+git status
+```
+
+### Save and push your work
+
+Add the files you want to include and create a commit:
+
+```bash
+git add .
+git commit -m "Complete Week 1 Python refresher"
+git push origin week1-python-exercises
+```
+
+Use a short, clear commit message that describes what changed.
+
+### Submit a pull request
+
+1. Open your fork on GitHub.
+2. Open the **Pull requests** tab.
+3. Click **New pull request**.
+4. Compare the original repository's `main` branch with your new branch.
+5. Add a short title and description explaining what you completed.
+6. Submit the pull request for review.
+
+Only submit notebooks or source files that you can run successfully. Do not include API keys, passwords, local datasets, virtual environments, or large model files.
+
+### Suggested workflow
+
+```text
+Fork repository
+  -> Clone your fork
+  -> Create a feature branch
+  -> Complete the work
+  -> Commit and push
+  -> Open a pull request
+  -> Review and update
+  -> Merge
+```
+
 ## Final deliverables
 
 - Trained image, audio, and fusion models
@@ -148,4 +252,3 @@ Raw datasets and trained model weights should not be committed to GitHub.
 - A short report
 - An interactive species knowledge app
 - A public GitHub repository
-
